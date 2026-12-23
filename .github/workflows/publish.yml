@@ -1,0 +1,36 @@
+name: Publish Instagram queue
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: ig-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure git identity
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "ig-direct-post bot"
+
+      - name: Run publish queue
+        env:
+          IG_LEDGERLORE_TOKEN: ${{ secrets.IG_LEDGERLORE_TOKEN }}
+          IG_LEDGERLORE_USER_ID: ${{ secrets.IG_LEDGERLORE_USER_ID }}
+          IG_DEZ_TOKEN: ${{ secrets.IG_DEZ_TOKEN }}
+          IG_DEZ_USER_ID: ${{ secrets.IG_DEZ_USER_ID }}
+        run: python3 scripts/publish_queue.py
