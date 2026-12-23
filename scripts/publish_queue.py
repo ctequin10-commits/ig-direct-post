@@ -70,6 +70,26 @@ def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
+def wait_for_video_url(url: str, timeout_s: int = 120, interval_s: int = 10) -> bool:
+    """GitHub Pages can take a minute or two to deploy a just-pushed video; Meta
+    fetches video_url itself during container processing and gives up for good
+    on a 404, so confirm the URL is live before ever creating the container."""
+    deadline = time.time() + timeout_s
+    while time.time() < deadline:
+        try:
+            req = urllib.request.Request(url, method="HEAD")
+            with urllib.request.urlopen(req) as r:
+                if r.status == 200:
+                    return True
+        except urllib.error.HTTPError as e:
+            if e.code not in (404, 403):
+                return True  # some other status; let Meta's own fetch report the real issue
+        except urllib.error.URLError:
+            pass
+        time.sleep(interval_s)
+    return False
+
+
 def process_entry(path: Path):
     entry = json.loads(path.read_text())
     status = entry.get("status", "pending")
@@ -91,6 +111,8 @@ def process_entry(path: Path):
 
     try:
         if status == "claimed" and "container_id" not in entry:
+            if not wait_for_video_url(entry["video_url"]):
+                raise RuntimeError(f"video_url never became reachable: {entry['video_url']}")
             resp = api_post(
                 f"{ig_user_id}/media",
                 token,
