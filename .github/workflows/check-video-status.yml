@@ -1,0 +1,31 @@
+name: Check a YouTube video's status (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "ledgerlore or dez"
+        required: true
+      video_id:
+        description: "YouTube video id"
+        required: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check video status (no changes, read-only)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_LEDGERLORE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_LEDGERLORE_REFRESH_TOKEN }}
+          YOUTUBE_DEZ_REFRESH_TOKEN: ${{ secrets.YOUTUBE_DEZ_REFRESH_TOKEN }}
+          CHECK_CHANNEL: ${{ inputs.channel }}
+          CHECK_VIDEO_ID: ${{ inputs.video_id }}
+        run: python3 scripts/check_video_status.py
