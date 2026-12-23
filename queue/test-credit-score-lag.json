@@ -3,7 +3,8 @@
   "video_url": "https://ctequin10-commits.github.io/ig-direct-post/videos/test-credit-score-lag.mp4",
   "caption": "Why your credit score updates slower than your balance \ud83d\udcb3\ud83d\udcca Pay before the statement closes to see it sooner. #creditscore #personalfinance #moneytips",
   "publish_at": "2026-12-23T14:50:00+00:00",
-  "status": "container_created",
+  "status": "failed",
   "claimed_at": "2026-12-23T14:53:03.070511+00:00",
-  "container_id": "18112027235528081"
+  "container_id": "18112027235528081",
+  "error": "Container processing failed: {'id': '18112027235528081', 'status_code': 'ERROR'}"
 }
