@@ -1,0 +1,22 @@
+name: Check Instagram tokens (read-only)
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check tokens (no post, read-only)
+        env:
+          IG_LEDGERLORE_TOKEN: ${{ secrets.IG_LEDGERLORE_TOKEN }}
+          IG_LEDGERLORE_USER_ID: ${{ secrets.IG_LEDGERLORE_USER_ID }}
+          IG_DEZ_TOKEN: ${{ secrets.IG_DEZ_TOKEN }}
+          IG_DEZ_USER_ID: ${{ secrets.IG_DEZ_USER_ID }}
+        run: python3 scripts/check_token.py
