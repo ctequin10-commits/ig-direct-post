@@ -1,6 +1,8 @@
 name: Publish YouTube queue
 
 on:
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch: {}
 
 concurrency:
