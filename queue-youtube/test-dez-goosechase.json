@@ -3,8 +3,6 @@
   "video_url": "https://ctequin10-commits.github.io/ig-direct-post/videos/dez-test-goosechase.mp4",
   "title": "Dez vs. The Goose",
   "description": "Dez gets chased across the yard by an angry goose and barely clears a crate escaping it.",
-  "publish_at": "2026-12-23T17:40:00Z",
-  "status": "failed",
-  "claimed_at": "2026-12-23T17:29:09.674121+00:00",
-  "error": "HTTP Error 404: Not Found"
+  "publish_at": "2026-12-23T17:42:00Z",
+  "status": "pending"
 }
