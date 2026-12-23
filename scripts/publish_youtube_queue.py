@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -67,7 +68,25 @@ def now_iso():
     return datetime.now(timezone.utc).isoformat()
 
 
+def wait_until_reachable(url: str, attempts: int = 6, delay_seconds: int = 20):
+    """GitHub Pages can take a minute to deploy a just-pushed file; retry a 404/403
+    a few times before giving up, so a fresh video isn't reported as missing."""
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(url, method="HEAD")
+            urllib.request.urlopen(req)
+            return
+        except urllib.error.HTTPError as e:
+            last_error = e
+            if e.code not in (403, 404) or attempt == attempts:
+                raise
+        print(f"video_url not reachable yet ({last_error.code}), retry {attempt}/{attempts} in {delay_seconds}s")
+        time.sleep(delay_seconds)
+
+
 def download(url: str) -> Path:
+    wait_until_reachable(url)
     fd, name = tempfile.mkstemp()
     os.close(fd)
     out = Path(name)
