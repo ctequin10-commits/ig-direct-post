@@ -107,7 +107,7 @@ def process_entry(path: Path):
         if status == "container_created":
             container_id = entry["container_id"]
             for _ in range(30):
-                info = api_get(container_id, token, fields="status_code")
+                info = api_get(container_id, token, fields="status_code,status")
                 code = info.get("status_code")
                 if code == "FINISHED":
                     break
