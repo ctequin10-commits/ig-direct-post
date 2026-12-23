@@ -1,0 +1,34 @@
+name: Publish YouTube queue
+
+on:
+  workflow_dispatch: {}
+
+concurrency:
+  group: youtube-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure git identity
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "ig-direct-post bot"
+
+      - name: Run publish queue
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_LEDGERLORE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_LEDGERLORE_REFRESH_TOKEN }}
+          YOUTUBE_DEZ_REFRESH_TOKEN: ${{ secrets.YOUTUBE_DEZ_REFRESH_TOKEN }}
+        run: python3 scripts/publish_youtube_queue.py
