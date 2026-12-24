@@ -3,6 +3,7 @@
   "video_url": "https://ctequin10-commits.github.io/ig-direct-post/videos/ll-dec24-january-card-bill.mp4",
   "caption": "The Fed just raised rates \u2014 here's the real (small) effect on an existing card balance, and where the bigger effect actually shows up. For education only, not financial advice. #interestrates #federalreserve #creditcards #finance #LedgerLore",
   "publish_at": "2026-12-24T21:00:00+00:00",
-  "status": "claimed",
-  "claimed_at": "2026-12-24T21:03:25.679759+00:00"
+  "status": "failed",
+  "claimed_at": "2026-12-24T21:03:25.679759+00:00",
+  "error": "HTTP Error 400: Bad Request"
 }
