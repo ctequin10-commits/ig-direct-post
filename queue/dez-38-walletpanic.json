@@ -3,6 +3,7 @@
   "video_url": "https://ctequin10-commits.github.io/ig-direct-post/videos/dez-38-walletpanic.mp4",
   "caption": "The gift budget had one job. #pixelart #comedy #animation",
   "publish_at": "2026-12-24T23:00:00+00:00",
-  "status": "claimed",
-  "claimed_at": "2026-12-24T23:04:26.437224+00:00"
+  "status": "failed",
+  "claimed_at": "2026-12-24T23:04:26.437224+00:00",
+  "error": "HTTP Error 400: Bad Request"
 }
