@@ -28,8 +28,12 @@ def api_post(path, token, **params):
     url = f"{GRAPH}/{path}"
     data = urllib.parse.urlencode({**params, "access_token": token}).encode()
     req = urllib.request.Request(url, data=data, method="POST")
-    with urllib.request.urlopen(req) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        body = http_error_body(e)
+        raise RuntimeError(f"HTTP {e.code} from {path}: {body}") from e
 
 
 def api_get(path, token, **params):
@@ -142,9 +146,8 @@ def process_entry(path: Path):
             try:
                 publish_resp = api_post(f"{ig_user_id}/media_publish", token, creation_id=container_id)
                 entry["media_id"] = publish_resp["id"]
-            except urllib.error.HTTPError as e:
-                body = http_error_body(e)
-                if "already" in body.lower() and "publish" in body.lower():
+            except RuntimeError as e:
+                if "already" in str(e).lower() and "publish" in str(e).lower():
                     # Resuming after a crash between publish and our status commit.
                     # Meta says it's already published; record that rather than retry blindly.
                     entry["media_id"] = "unknown-already-published"
