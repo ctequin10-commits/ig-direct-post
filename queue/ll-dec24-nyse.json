@@ -3,6 +3,7 @@
   "video_url": "https://ctequin10-commits.github.io/ig-direct-post/videos/ll-dec24-nyse.mp4",
   "caption": "Every Christmas Eve, the NYSE and Nasdaq cut the trading day short. A quick look at the rule that holds every year. #stockmarket #nyse #wallstreet #finance #LedgerLore",
   "publish_at": "2026-12-24T18:00:00+00:00",
-  "status": "claimed",
-  "claimed_at": "2026-12-24T18:01:52.103518+00:00"
+  "status": "failed",
+  "claimed_at": "2026-12-24T18:01:52.103518+00:00",
+  "error": "HTTP Error 400: Bad Request"
 }
