@@ -4,5 +4,6 @@
   "title": "Bonus Coin",
   "description": "It's a quarter... thank you, I guess. #pixelart #comedy #animation",
   "publish_at": "2026-12-30T23:00:00Z",
-  "status": "pending"
+  "status": "claimed",
+  "claimed_at": "2026-12-28T11:17:55.790827+00:00"
 }
